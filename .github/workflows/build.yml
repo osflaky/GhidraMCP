@@ -1,14 +1,11 @@
 name: Build with Maven
 
 on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+- push
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     env:
       GHIDRA_VERSION: 11.3.1
       GHIDRA_DATE: 20250219
@@ -59,3 +56,9 @@ jobs:
         name: GhidraMCP-artifact
         path: |
           release/*
+    strategy:
+      matrix:
+        os:
+        - ubuntu-latest
+        - macos-latest
+        - windows-latest
